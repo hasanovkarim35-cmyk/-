@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="HuwiGpt — Конструктор тем"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Сборка архивов темы (.hwt), обоев, шрифтов и формы иконок"
+            android:textSize="13sp"
+            android:layout_marginBottom="14dp" />
+
+        <EditText
+            android:id="@+id/themeNameInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Название темы (например, HuwiGptTheme)"
+            android:inputType="text"
+            android:layout_marginBottom="10dp" />
+
+        <EditText
+            android:id="@+id/authorNameInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Автор темы (например, HuwiGptUser)"
+            android:inputType="text"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Обои -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Обои и шрифт"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <Button
+                android:id="@+id/pickHomeWallpaperButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Обои рабочего стола" />
+
+            <ImageView
+                android:id="@+id/homeWallpaperPreview"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_marginStart="10dp"
+                android:scaleType="centerCrop"
+                android:background="#22000000"
+                android:contentDescription="Предпросмотр обоев рабочего стола" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="10dp">
+
+            <Button
+                android:id="@+id/pickLockWallpaperButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Обои экрана блокировки" />
+
+            <ImageView
+                android:id="@+id/lockWallpaperPreview"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_marginStart="10dp"
+                android:scaleType="centerCrop"
+                android:background="#22000000"
+                android:contentDescription="Предпросмотр обоев экрана блокировки" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/pickFontButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Выбрать шрифт (.ttf)" />
+
+            <TextView
+                android:id="@+id/selectedFontLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="Шрифт не выбран"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Стиль часов -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Стиль часов"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <RadioGroup
+            android:id="@+id/clockStyleGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/clockDigitalDefault"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Цифровые по умолчанию" />
+
+            <RadioButton
+                android:id="@+id/clockDigitalBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Крупные цифровые" />
+
+            <RadioButton
+                android:id="@+id/clockMinimal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Минимализм" />
+
+            <RadioButton
+                android:id="@+id/clockClassicAnalog"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Классические" />
+        </RadioGroup>
+
+        <!-- Форма иконок -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Форма иконок"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <RadioGroup
+            android:id="@+id/iconShapeGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="14dp">
+
+            <RadioButton
+                android:id="@+id/shapeSquare"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Квадрат" />
+
+            <RadioButton
+                android:id="@+id/shapeRounded"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:checked="true"
+                android:text="Скругленный" />
+
+            <RadioButton
+                android:id="@+id/shapeCircle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="Круг" />
+        </RadioGroup>
+
+        <!-- Оттенок иконок -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Оттенок иконок"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <RadioGroup
+            android:id="@+id/iconTintGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="14dp">
+
+            <RadioButton
+                android:id="@+id/tintNone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Без" />
+
+            <RadioButton
+                android:id="@+id/tintBlue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Синий" />
+
+            <RadioButton
+                android:id="@+id/tintTeal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Бирюза" />
+
+            <RadioButton
+                android:id="@+id/tintAmber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Янтарь" />
+        </RadioGroup>
+
+        <!-- Живой предпросмотр иконки -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#14000000"
+            android:padding="10dp"
+            android:layout_marginBottom="16dp">
+
+            <ImageView
+                android:id="@+id/iconLivePreview"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:contentDescription="Живой предпросмотр иконки" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Предпросмотр иконки"
+                    android:textStyle="bold"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/pickCustomIconButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Своя картинка иконки" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/exportThemeButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Экспортировать тему (.hwt)"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Готово"
+            android:textSize="14sp"
+            android:layout_marginBottom="14dp" />
+
+        <!-- Диагностика сбоев -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Журнал сбоев"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/viewCrashLogButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Показать лог сбоя" />
+
+            <Button
+                android:id="@+id/clearCrashLogButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="Очистить лог" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/crashLogView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#12000000"
+            android:padding="10dp"
+            android:text="Лог сбоев пуст."
+            android:textSize="12sp"
+            android:typeface="monospace" />
+
+    </LinearLayout>
+</ScrollView>
