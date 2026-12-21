@@ -166,7 +166,6 @@ class ThemePackager(private val context: Context) {
             try {
                 stagingDir.deleteRecursively()
             } catch (_: Exception) {
-                // Очистка временной папки не должна ломать результат сборки
             }
         }
     }
@@ -380,7 +379,7 @@ class ThemePackager(private val context: Context) {
 
             val decodeOpts = BitmapFactory.Options().apply {
                 this.inSampleSize = max(1, inSampleSize)
-                preferredConfig = Bitmap.Config.ARGB_8888
+                inPreferredConfig = Bitmap.Config.ARGB_8888
             }
             BitmapFactory.decodeFile(file.absolutePath, decodeOpts)
         } catch (_: Exception) {
